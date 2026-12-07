@@ -1,4 +1,5 @@
 // Dates and hours are posted in Cary's local time, including during daylight saving time.
+const scheduleUrl = document.currentScript?.dataset.scheduleUrl || "/api/schedule";
 const caryClock = new Intl.DateTimeFormat("en-US", {
   timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit",
   hour:"2-digit", minute:"2-digit", hourCycle:"h23"
@@ -140,7 +141,7 @@ async function refreshSchedule() {
   if (inFlight) return;
   inFlight = true;
   try {
-    const response = await fetch("./schedule.json",{cache:"no-store"});
+    const response = await fetch(scheduleUrl,{cache:"no-store"});
     if (!response.ok) throw new Error("Schedule unavailable");
     const { events } = await response.json();
     const firstLoad = publicEvents === null;
