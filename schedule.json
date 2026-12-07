@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "date": "2026-12-03",
+      "start": "11:00",
+      "end": "14:00",
+      "location": "Nail Serenity",
+      "address": "1000 Darrington Dr #100, Cary, NC 27513"
+    },
+    {
+      "date": "2026-12-04",
+      "start": "09:00",
+      "end": "15:00",
+      "location": "Maynard Crossing",
+      "address": "1283 NW Maynard Rd, Cary, NC 27513"
+    },
+    {
+      "date": "2026-12-05",
+      "start": "10:30",
+      "end": "15:00",
+      "location": "Maynard Crossing",
+      "address": "1283 NW Maynard Rd, Cary, NC 27513"
+    },
+    {
+      "date": "2026-12-06",
+      "start": "10:30",
+      "end": "15:00",
+      "location": "Maynard Crossing",
+      "address": "1283 NW Maynard Rd, Cary, NC 27513"
+    }
+  ]
+}
