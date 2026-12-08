@@ -87,12 +87,11 @@ const menu = {
 menu.featured = menu.drinks.filter(item => item.featured).sort((a,b) => a.featured - b.featured);
 
 const menuGrid = document.getElementById("menu-grid");
-const categoryPicker = document.querySelector(".filters");
-const filters = [...categoryPicker.querySelectorAll("[data-filter]")];
+const homePreview = menuGrid.classList.contains("menu-grid");
 const swipeLayout = matchMedia("(width < 600px)");
 
 function alignSwipeCard(card) {
-  if (!swipeLayout.matches) return;
+  if (!homePreview || !swipeLayout.matches) return;
   const bounds = card.getBoundingClientRect();
   const rail = menuGrid.getBoundingClientRect();
   if (bounds.left < rail.left - 1 || bounds.right > rail.right + 1) {
@@ -163,88 +162,77 @@ function fillDetails(panel, item, isDrink) {
   panel.append(summary);
 }
 
-function renderMenu(category) {
-  if (categoryPicker.dataset.current === category) return;
-  const previousIndex = filters.findIndex(button => button.dataset.filter === categoryPicker.dataset.current);
-  categoryPicker.dataset.current = category;
-  const isDrink = category !== "sweets";
-  document.getElementById("drink-extras").hidden = !isDrink;
-  filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === category)));
-  const cards = menu[category].map((item, index) => {
-    const card = document.createElement("article");
-    card.className = "menu-card";
-    // In the two-column tablet grid, place details below the selected pair of photos.
-    card.style.setProperty("--compact-row", Math.floor(index / 2));
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "card-toggle";
-    toggle.innerHTML = '<span class="card-photo"><img loading="lazy" decoding="async" alt=""></span><span class="card-text"><span class="card-caption"><span class="card-title"></span><span class="card-meta"></span></span><span class="detail-plus" aria-hidden="true">+</span></span>';
-    const image = toggle.querySelector("img");
-    image.src = "assets/menu-boards/" + item.photo + ".webp";
-    image.alt = item.alt || "";
-    const title = toggle.querySelector(".card-title");
-    title.textContent = item.name;
-    const meta = [item.serving, item.special].filter(Boolean).join(" · ");
-    toggle.querySelector(".card-meta").textContent = meta;
-    const panel = document.createElement("div");
-    panel.id = "menu-details-" + category + "-" + index;
-    panel.className = "card-detail";
-    panel.hidden = true;
-    toggle.setAttribute("aria-controls", panel.id);
-    function setOpen(open) {
-      if (open && !panel.hasChildNodes()) fillDetails(panel, item, isDrink);
-      toggle.setAttribute("aria-expanded", String(open));
-      const details = item.flavors ? "flavors" : "ingredients";
-      toggle.setAttribute("aria-label", item.name + ", " + meta + ". " + (open ? "Hide " : "Show ") + details);
-      toggle.querySelector(".detail-plus").textContent = open ? "−" : "+";
-      panel.hidden = !open;
-    }
-    setOpen(false);
-    toggle.addEventListener("click", () => {
-      if (panel.hidden) alignSwipeCard(card);
-      setOpen(panel.hidden);
-    });
-    card.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !panel.hidden) {
-        setOpen(false);
-        toggle.focus({preventScroll:true});
-      }
-    });
-    card.append(toggle, panel);
-    return card;
-  });
-  menuGrid.replaceChildren(...cards);
-  menuGrid.scrollLeft = 0;
-  if (previousIndex >= 0 && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const nextIndex = filters.findIndex(button => button.dataset.filter === category);
-    const offset = nextIndex > previousIndex ? "9px" : "-9px";
-    menuGrid.getAnimations().forEach(animation => animation.cancel());
-    menuGrid.animate(
-      [{ opacity: 0.18, transform: "translateX(" + offset + ")" }, { opacity: 1, transform: "none" }],
-      { duration: 250, easing: "cubic-bezier(.2,.75,.25,1)" }
-    );
+function makeMenuCard(item, index) {
+  const isDrink = menu.drinks.includes(item);
+  const card = document.createElement("article");
+  card.className = homePreview ? "menu-card" : "catalog-card";
+  if (!homePreview && isDrink) card.classList.add("catalog-drink");
+  // In the two-column tablet grid, place details below the selected pair of photos.
+  if (homePreview) card.style.setProperty("--compact-row", Math.floor(index / 2));
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "card-toggle";
+  toggle.innerHTML = '<span class="card-photo"><img loading="lazy" decoding="async" alt=""></span><span class="card-text"><span class="card-caption"><span class="card-title"></span><span class="card-meta"></span></span><span class="detail-plus" aria-hidden="true">+</span></span>';
+  const image = toggle.querySelector("img");
+  image.src = "assets/menu-boards/" + item.photo + ".webp?v=" + (isDrink ? "4" : "5");
+  image.alt = item.alt || "";
+  const title = toggle.querySelector(".card-title");
+  title.textContent = item.name;
+  const meta = [item.serving, item.special].filter(Boolean).join(" · ");
+  const detailLabel = item.flavors ? "Flavors" : "Ingredients";
+  toggle.querySelector(".card-meta").textContent = homePreview ? meta : [item.special, detailLabel].filter(Boolean).join(" · ");
+  if (!homePreview) toggle.querySelector(".card-photo").append(menuText("span", "catalog-serving", item.serving));
+  const panel = document.createElement("div");
+  panel.id = "menu-details-" + item.photo;
+  panel.className = "card-detail";
+  panel.hidden = true;
+  toggle.setAttribute("aria-controls", panel.id);
+  function setOpen(open) {
+    if (open && !panel.hasChildNodes()) fillDetails(panel, item, isDrink);
+    toggle.setAttribute("aria-expanded", String(open));
+    const details = detailLabel.toLowerCase();
+    toggle.setAttribute("aria-label", item.name + ", " + meta + ". " + (open ? "Hide " : "Show ") + details);
+    toggle.querySelector(".detail-plus").textContent = open ? "−" : "+";
+    panel.hidden = !open;
   }
+  setOpen(false);
+  toggle.addEventListener("click", () => {
+    if (panel.hidden) alignSwipeCard(card);
+    setOpen(panel.hidden);
+  });
+  card.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      setOpen(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
+  card.append(toggle, panel);
+  return card;
 }
 
-menuGrid.addEventListener("focusin", event => {
-  const card = event.target.closest(".menu-card");
-  if (card && event.target.matches(":focus-visible")) alignSwipeCard(card);
-});
-
-// A detail panel from a previous swipe should not leave space below the new card.
-menuGrid.addEventListener("scrollend", () => {
-  if (!swipeLayout.matches) return;
-  const rail = menuGrid.getBoundingClientRect();
-  for (const toggle of menuGrid.querySelectorAll('.card-toggle[aria-expanded="true"]')) {
-    const card = toggle.getBoundingClientRect();
-    const center = card.left + card.width / 2;
-    if (center < rail.left || center > rail.right) toggle.click();
+if (homePreview) {
+  const oldCategory = new URLSearchParams(location.search).get("menu");
+  if (oldCategory === "drinks" || oldCategory === "sweets") {
+    location.replace("menu.html?menu=" + oldCategory);
   }
-});
+  menuGrid.replaceChildren(...menu.featured.map(makeMenuCard));
 
-filters.forEach(button => button.addEventListener("click", () => renderMenu(button.dataset.filter)));
-const requestedMenu = new URLSearchParams(location.search).get("menu");
-renderMenu(filters.some(button => button.dataset.filter === requestedMenu) ? requestedMenu : "featured");
+  menuGrid.addEventListener("focusin", event => {
+    const card = event.target.closest(".menu-card");
+    if (card && event.target.matches(":focus-visible")) alignSwipeCard(card);
+  });
+
+  // A detail panel from a previous swipe should not leave space below the new card.
+  menuGrid.addEventListener("scrollend", () => {
+    if (!swipeLayout.matches) return;
+    const rail = menuGrid.getBoundingClientRect();
+    for (const toggle of menuGrid.querySelectorAll('.card-toggle[aria-expanded="true"]')) {
+      const card = toggle.getBoundingClientRect();
+      const center = card.left + card.width / 2;
+      if (center < rail.left || center > rail.right) toggle.click();
+    }
+  });
+}
 
 const navToggle = document.querySelector(".nav-toggle");
 const mobileNav = document.getElementById("mobile-nav");
@@ -257,7 +245,7 @@ navToggle.addEventListener("click", () => toggleMenu(mobileNav.hidden));
 mobileNav.addEventListener("click", event => {
   const link = event.target.closest("a");
   if (!link) return;
-  if (link.hash) {
+  if (link.getAttribute("href").startsWith("#")) {
     event.preventDefault();
     toggleMenu(false);
     if (location.hash === link.hash) document.querySelector(link.hash)?.scrollIntoView();

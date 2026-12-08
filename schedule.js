@@ -7,7 +7,6 @@ const caryClock = new Intl.DateTimeFormat("en-US", {
 const weekDate = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const weekday = new Intl.DateTimeFormat("en-US", {weekday:"long",timeZone:"UTC"});
 const month = new Intl.DateTimeFormat("en-US", {month:"short",timeZone:"UTC"});
-const shortDate = new Intl.DateTimeFormat("en-US", {weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
 function nowAtCafe() {
   const p = Object.fromEntries(caryClock.formatToParts(new Date()).map(part => [part.type,part.value]));
   return {date:p.year + "-" + p.month + "-" + p.day, time:p.hour + ":" + p.minute};
@@ -67,23 +66,14 @@ function stopRow(event, status) {
 
 const weekSelector = document.getElementById("week-picker");
 const weekHolder = document.getElementById("weekly-events");
-const landingEvent = document.getElementById("landing-next-popup");
+const venuePanel = document.querySelector(".home-base");
+const venueName = venuePanel.querySelector("strong");
+const venueAddress = venuePanel.querySelector("address");
+const usualSpot = {location:venueName.textContent, address:venueAddress.textContent};
 let publicEvents = null;
 let browsedWeek = "";
 let previousRender = "";
 let inFlight = false;
-
-function renderLandingEvent(event, status) {
-  landingEvent.hidden = !event;
-  if (!event) return;
-  const date = landingEvent.querySelector("time");
-  date.dateTime = event.date;
-  date.textContent = shortDate.format(utcDay(event.date));
-  const hours = hoursLabel(event);
-  landingEvent.querySelector(".landing-event-hours").textContent = hours;
-  landingEvent.querySelector(".landing-event-place").textContent = event.location;
-  landingEvent.setAttribute("aria-label",status + ", " + date.textContent + ", " + hours + " Eastern time, " + event.location + ". View in weekly schedule.");
-}
 
 function renderWeek() {
   if (!publicEvents) return;
@@ -99,7 +89,6 @@ function renderWeek() {
   if (signature === previousRender) return;
   previousRender = signature;
   const status = happeningNow ? "Happening now" : "Next pop-up";
-  renderLandingEvent(next,status);
   weekSelector.replaceChildren(...weeks.map(date => {
     const option = node("option",rangeLabel(date)); option.value = date; return option;
   }));
@@ -107,6 +96,13 @@ function renderWeek() {
   document.getElementById("week-picker-wrap").hidden = weeks.length < 2;
   document.getElementById("week-title").textContent = rangeLabel(selectedWeek);
   const events = publicEvents.filter(event => weekBegin(event.date) === selectedWeek);
+  const venue = events[0];
+  const singleVenue = venue && events.every(event => event.location === venue.location && event.address === venue.address);
+  const spot = singleVenue ? venue : usualSpot;
+  venuePanel.querySelector(".eyebrow").textContent = singleVenue ? "Pop-up location" : "Our usual spot";
+  venueName.textContent = spot.location;
+  venueAddress.textContent = spot.address;
+  venuePanel.querySelector("a").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(spot.address);
   if (!events.length) {
     weekHolder.replaceChildren(node("p","No pop-up dates have been announced for this week.","schedule-feedback"));
     return;
@@ -124,14 +120,8 @@ function showNextPopup() {
   target.scrollIntoView({block:"center"});
 }
 
-landingEvent.addEventListener("click", event => {
-  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (location.hash !== landingEvent.hash) history.pushState(null,"",landingEvent.hash);
-  showNextPopup();
-});
 window.addEventListener("hashchange", () => {
-  if (location.hash === landingEvent.hash && publicEvents) showNextPopup();
+  if (location.hash === "#next-popup" && publicEvents) showNextPopup();
 });
 
 async function refreshSchedule() {
@@ -147,7 +137,7 @@ async function refreshSchedule() {
     const firstLoad = publicEvents === null;
     publicEvents = events.slice().sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
     renderWeek();
-    if (firstLoad && location.hash === landingEvent.hash) showNextPopup();
+    if (firstLoad && location.hash === "#next-popup") showNextPopup();
     document.getElementById("schedule-warning")?.remove();
   } catch {
     if (publicEvents === null) {

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#efdbd8">
+  <meta name="theme-color" content="#F4B5CD">
   <meta name="description" content="Amatō means “sweet lover.” Discover Japanese-inspired drinks and desserts, pop-ups in Cary, and catering from Amatō by Oh My Cake.">
   <title>Amatō — Matcha & Japanese sweets in Cary</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/strawberry-daylight.webp" as="image" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" href="assets/strawberry-daylight-portrait.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="assets/pink-slate-matcha.webp?v=2" as="image" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="assets/pink-slate-matcha-portrait.webp?v=2" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script>
     if ((!location.hash || location.hash === '#top') && !scrollY &&
@@ -39,96 +39,84 @@
       <a class="brand" href="#top" aria-label="Amatō home">
         <span class="wordmark">AMATŌ</span><span class="brand-jp" lang="ja">甘党 あまとう</span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#visit">Dates &amp; hours</a></nav>
-      <a class="social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span>Instagram</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="menu.html">Menu</a>
+        <a href="#visit">Dates &amp; hours</a>
+        <a class="social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span></a>
+      </nav>
       <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#menu">Menu</a><a href="#visit">Dates &amp; hours</a><a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">Instagram</a></nav>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="menu.html">Menu</a><a href="#visit">Dates &amp; hours</a><a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">Instagram</a></nav>
     </div>
   </header>
   <main id="main">
     <section class="landing-section" aria-labelledby="hero-title">
       <div class="landing">
         <picture class="landing-art">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/strawberry-daylight-portrait.webp">
-          <img class="landing-photo" src="assets/strawberry-daylight.webp" alt="A clear glass of iced matcha, milk, and strawberry purée resting on a pale blush tabletop in soft daylight" fetchpriority="high">
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/pink-slate-matcha-portrait.webp?v=2">
+          <img class="landing-photo" src="assets/pink-slate-matcha.webp?v=2" alt="A layered iced matcha latte on stacked slate beside a bamboo whisk in pink afternoon light" fetchpriority="high">
         </picture>
         <div class="glass-outline" aria-hidden="true">
           <svg class="glass-contour glass-contour--landscape" width="1672" height="941" viewBox="0 0 1672 941" focusable="false">
-            <path class="glass-body" pathLength="1" d="M1064 145.6C1063.8 175.2 1062.6 210.8 1062.6 245.3C1062.5 391.8 1062.9 663.4 1064.5 791.8C1064.6 802.4 1069.1 812.2 1080.2 819.9C1101.9 835.2 1156.9 844.7 1217.2 844.7C1280.3 844.7 1338.8 835.2 1359.3 816.9C1368.3 809.1 1372.4 801 1372.4 791.2C1373.7 660 1374.7 358.2 1374.2 231.6C1374.1 195.2 1372.9 163.8 1372.9 145.3C1372.4 124.5 1304.8 108.5 1218.2 108.5C1133.2 108.5 1064.7 124.7 1064 145.6Z"/>
-            <path class="glass-rim" pathLength="1" d="M1064 145.6C1064.5 163.7 1133.3 178.5 1216.5 178.5C1301.4 178.5 1372.6 163.3 1372.9 145.3"/>
+            <path class="glass-body" pathLength="1" d="M1006 265 C1006 255 1183 255 1183 265 L1183 641 Q1182 679 1165 689 C1140 700 1048 700 1026 688 Q1012 682 1009 646 Z"/>
+            <path class="glass-rim" pathLength="1" d="M1006 265 C1007 275 1182 275 1183 265"/>
           </svg>
-          <svg class="glass-contour glass-contour--portrait" width="1024" height="1536" viewBox="0 0 1024 1536" focusable="false">
-            <path class="glass-body" pathLength="1" d="M340 261C341 383 339 512 340 686S342 892 342 963C342 997 417 1018 509 1019S679 992 680 960C681 827 681 646 681 478L680.5 258C680 235 609 217 511 218C415 218 340 236 340 261Z"/>
-            <path class="glass-rim" pathLength="1" d="M340 261C341 280 418 295 511 294C604 294 679 279 680.5 258"/>
+          <svg class="glass-contour glass-contour--portrait" width="941" height="1672" viewBox="0 0 941 1672" focusable="false">
+            <path class="glass-body" pathLength="1" d="M384 414 C384 404 547 404 547 414 L547 758 Q546 787 532 800 C517 812 417 812 403 800 Q390 792 388 761 Z"/>
+            <path class="glass-rim" pathLength="1" d="M384 414 C385 423 546 423 547 414"/>
           </svg>
         </div>
         <div class="landing-copy">
           <h1 id="hero-title">Amatō</h1>
           <p>Our name means “sweet lover.” We make Japanese-inspired drinks and desserts for pop-ups and catering in Cary.</p>
-          <a class="landing-link" href="#menu">View the menu</a>
+          <a class="landing-link" href="menu.html">View the menu</a>
         </div>
       </div>
-      <a id="landing-next-popup" class="landing-event" href="#next-popup" hidden>
-        <time class="landing-event-date"></time>
-        <span class="landing-event-hours"></span>
-        <span class="landing-event-place"></span>
-      </a>
     </section>
 
   <section id="menu" class="menu-section" aria-labelledby="menu-heading">
     <div class="wrap section-top">
-      <h2 id="menu-heading">On the <em>menu.</em></h2>
-      <div class="filters" role="group" aria-label="Menu category"><button type="button" data-filter="featured" aria-pressed="true">Featured</button><button type="button" data-filter="drinks" aria-pressed="false">Drinks</button><button type="button" data-filter="sweets" aria-pressed="false">Sweets</button></div>
+      <h2 id="menu-heading">On the <em>menu<span class="menu-period">.</span></em></h2>
+      <a class="text-link" href="menu.html">View full menu</a>
     </div>
     <div class="menu-grid" id="menu-grid"></div>
     <noscript><p class="wrap">Drinks include Matcha Mango Sticky Rice, Matcha or Hōjicha Strawberry, the Wonderland holiday specials, and house-brewed cold brew. Desserts include Japanese Purin, Cake Jar, Matcha Opera and a Matcha Chocolate Truffle Gift Box.</p></noscript>
-    <div class="wrap menu-extras" id="drink-extras">
-      <section aria-labelledby="extras-heading">
-        <h3 id="extras-heading">Drink extras</h3>
-        <ul class="extras-list" role="list">
-          <li>Oat milk</li>
-          <li>Cold foam <small>Classic or tiramisu</small></li>
-          <li>Extra matcha shot <small>3 g</small></li>
-        </ul>
-      </section>
-      <figure class="tea-retail">
-        <img src="assets/menu-boards/matcha-powder.webp" loading="lazy" decoding="async" width="720" height="480" alt="Fine green matcha powder in an open tea tin with a bamboo scoop">
-        <figcaption>
-          <p>Uji, Japan</p>
-          <h3>Marukyu Koyamaen matcha powder</h3>
-        </figcaption>
-      </figure>
-    </div>
     <p class="wrap allergy-notice"><strong>Food allergy notice</strong> Food prepared here may contain milk, eggs, wheat, soybeans, peanuts, and tree nuts.</p>
     <p class="wrap menu-foot">The selection changes with each pop-up. <a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">View Amatō’s latest menu</a></p>
   </section>
-  <section id="visit" class="visit" aria-labelledby="visit-heading">
-    <div class="visit-copy">
-      <div>
-        <p class="eyebrow section-label"><svg aria-hidden="true"><use href="#pin"/></svg>Cary, North Carolina</p>
-        <h2 id="visit-heading">Pop-up <em>hours.</em></h2>
-        <p class="visit-explanation">Check each date for the day’s location and hours.</p>
-      </div>
-      <div class="home-base">
-        <p class="home-label">Our usual spot</p>
-        <strong>Maynard Crossing</strong>
-        <address>1283 NW Maynard Rd, Cary, NC 27513</address>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=1283+NW+Maynard+Rd+Cary+NC+27513" target="_blank" rel="noopener">Get directions</a>
-      </div>
-    </div>
-    <div class="schedule-sheet">
-      <div class="week-tools" id="schedule-heading">
-        <label id="week-picker-wrap" hidden><span class="sr-only">Change week</span><select id="week-picker"></select></label>
-        <div class="week-control">
-          <h3 id="week-title">This week</h3><span class="zone">Eastern time</span>
-        </div>
-      </div>
-      <div id="weekly-events" aria-live="polite"><p class="schedule-feedback">Loading pop-up dates…</p></div>
-      <noscript><p>See the schedule and hours on <a class="text-link" href="https://www.instagram.com/amatosweetlover/">Amatō’s Instagram</a>.</p></noscript>
-      <a class="schedule-social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Amatō on Instagram</a>
-    </div>
-  </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#top" aria-label="Amatō home"><span class="wordmark">AMATŌ</span><span class="brand-jp" lang="ja">甘党 あまとう</span></a><p>Independent website concept for Amatō by Oh My Cake.</p><a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">@amatosweetlover</a></div></footer>
+  <footer id="footer" class="site-footer">
+    <div class="footer-panel">
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <div class="visit-copy">
+          <p class="eyebrow">North Carolina</p>
+          <h2 id="visit-heading">Pop-up <em>hours.</em></h2>
+          <p class="visit-explanation">Check each date for the day’s location and hours.</p>
+        </div>
+        <div class="schedule-sheet">
+          <p class="eyebrow">Weekly schedule</p>
+          <div class="week-tools" id="schedule-heading">
+            <label id="week-picker-wrap" hidden><span class="sr-only">Change week</span><select id="week-picker"></select></label>
+            <div class="week-control">
+              <h3 id="week-title">This week</h3><span class="zone">Eastern time</span>
+            </div>
+          </div>
+          <div id="weekly-events" aria-live="polite"><p class="schedule-feedback">Loading pop-up dates…</p></div>
+          <noscript><p>See the schedule and hours on <a class="text-link" href="https://www.instagram.com/amatosweetlover/">Amatō’s Instagram</a>.</p></noscript>
+        </div>
+        <div class="home-base">
+          <p class="eyebrow">Our usual spot</p>
+          <strong>Maynard Crossing</strong>
+          <address>1283 NW Maynard Rd, Cary, NC 27513</address>
+          <a class="btn dark-btn" href="https://www.google.com/maps/search/?api=1&amp;query=1283+NW+Maynard+Rd+Cary+NC+27513" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </section>
+      <a class="footer-brand wordmark" href="#top" aria-label="Amatō home">amatō</a>
+      <div class="footer-meta">
+        <span class="brand-jp" lang="ja">甘党 あまとう</span>
+        <p>Independent website concept for Amatō by Oh My Cake.</p>
+        <a class="schedule-social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@amatosweetlover</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

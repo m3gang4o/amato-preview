@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcfa">
+  <meta name="description" content="Explore Amatō’s Japanese-inspired drinks and sweets, including matcha lattes, Japanese purin and layered cakes.">
+  <title>Menu — Amatō</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menu.css">
+  <script src="app.js" defer></script>
+  <script src="menu-page.js" defer></script>
+</head>
+<body id="top" class="catalog-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.15" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./" aria-label="Amatō home">
+        <span class="wordmark">AMATŌ</span><span class="brand-jp" lang="ja">甘党 あまとう</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="menu.html" aria-current="page">Menu</a>
+        <a href="./#visit">Dates &amp; hours</a>
+        <a class="social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span></a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="menu.html" aria-current="page">Menu</a><a href="./#visit">Dates &amp; hours</a><a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">Instagram</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="sr-only">Amatō menu</h1>
+    <div class="catalog-filters" role="group" aria-label="Menu category">
+      <button type="button" data-filter="all" aria-pressed="true">View all</button>
+      <button type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+      <button type="button" data-filter="sweets" aria-pressed="false">Sweets</button>
+    </div>
+    <div class="catalog-grid" id="menu-grid"></div>
+    <template id="mango-film">
+      <video muted loop playsinline disablepictureinpicture preload="none" poster="assets/kitchen/mango-sticky-rice.webp" src="assets/kitchen/mango-sticky-rice.mp4" aria-label="A closer look at Amatō’s mango sticky rice matcha"></video>
+    </template>
+    <template id="pour-film">
+      <video muted loop playsinline disablepictureinpicture preload="none" poster="assets/kitchen/matcha-pour.webp" src="assets/kitchen/matcha-pour.mp4" aria-label="Freshly whisked matcha poured over ice and milk"></video>
+    </template>
+    <template id="reserve-film">
+      <video muted loop playsinline disablepictureinpicture preload="none" poster="assets/kitchen/reserve-matcha.webp" src="assets/kitchen/reserve-matcha.mp4?v=2" aria-label="A close-up of a scoop of matcha powder for the Reserve Series latte"></video>
+    </template>
+    <noscript><p class="wrap">Drinks include Matcha Mango Sticky Rice, Matcha or Hōjicha Strawberry, the Wonderland holiday specials, and house-brewed cold brew. Desserts include Japanese Purin, Cake Jar, Matcha Opera and a Matcha Chocolate Truffle Gift Box.</p></noscript>
+    <div class="wrap menu-extras" id="drink-extras">
+      <section aria-labelledby="extras-heading">
+        <h3 id="extras-heading">Drink extras</h3>
+        <ul class="extras-list" role="list">
+          <li>Oat milk</li>
+          <li>Cold foam <small>Classic or tiramisu</small></li>
+          <li>Extra matcha shot <small>3 g</small></li>
+        </ul>
+      </section>
+      <figure class="tea-retail">
+        <span class="tea-photo"><img src="assets/menu-boards/matcha-powder.webp?v=3" loading="lazy" decoding="async" width="720" height="480" alt="Fine green matcha powder in an open tea tin with a bamboo scoop"></span>
+        <figcaption>
+          <p>Uji, Japan</p>
+          <h3>Marukyu Koyamaen matcha powder</h3>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="wrap allergy-notice"><strong>Food allergy notice</strong> Food prepared here may contain milk, eggs, wheat, soybeans, peanuts, and tree nuts.</p>
+    <p class="wrap menu-foot">The selection changes with each pop-up. <a href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener">View Amatō’s latest menu</a></p>
+  </main>
+  <footer class="catalog-footer">
+    <div class="footer-meta">
+      <span class="brand-jp" lang="ja">甘党 あまとう</span>
+      <p>Independent website concept for Amatō by Oh My Cake.</p>
+      <a class="schedule-social" href="https://www.instagram.com/amatosweetlover/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@amatosweetlover</a>
+    </div>
+  </footer>
+</body>
+</html>

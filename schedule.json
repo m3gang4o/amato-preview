@@ -27,6 +27,27 @@
       "end": "15:00",
       "location": "Maynard Crossing",
       "address": "1283 NW Maynard Rd, Cary, NC 27513"
+    },
+    {
+      "date": "2026-12-11",
+      "start": "17:00",
+      "end": "21:00",
+      "location": "Moore Square Winterfaire",
+      "address": "201 S. Blount St, Raleigh, NC 27601"
+    },
+    {
+      "date": "2026-12-12",
+      "start": "11:00",
+      "end": "21:00",
+      "location": "Moore Square Winterfaire",
+      "address": "201 S. Blount St, Raleigh, NC 27601"
+    },
+    {
+      "date": "2026-12-13",
+      "start": "10:00",
+      "end": "17:00",
+      "location": "Moore Square Winterfaire",
+      "address": "201 S. Blount St, Raleigh, NC 27601"
     }
   ]
 }
