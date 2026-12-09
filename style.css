@@ -453,6 +453,21 @@ h2 em{font-weight:435;letter-spacing:-.075em}
   #hero-title{font-size:clamp(2.6rem,5vw,3.5rem)}
   .landing-copy p{font-size:1.0625rem;margin-block:.4rem .65rem}
 }
+@media(max-width:700px), (hover:none) and (orientation:landscape) and (max-height:540px){
+  .home-page,.home-page body{background-color:var(--pink)}
+  .home-page .mast{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  /* Extend the photograph behind Safari's controls while keeping the menu link in view. */
+  .landing-section{min-height:100vh;min-height:100lvh}
+  .landing{
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    padding-bottom:max(env(safe-area-inset-bottom),calc(100lvh - 100dvh));
+  }
+  .landing-art,.glass-outline{transform:scale(1.06)}
+  .home-page .menu-section,.home-page .site-footer{
+    border-left:env(safe-area-inset-left) solid transparent;
+    border-right:env(safe-area-inset-right) solid transparent;
+  }
+}
 .menu-section h2,.visit h2{font-family:var(--display);font-weight:700;font-optical-sizing:auto;letter-spacing:-.055em}
 .menu-section h2 em,.visit h2 em{font-family:var(--display);font-weight:600;font-style:normal;letter-spacing:inherit}
 
