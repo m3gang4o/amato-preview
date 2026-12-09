@@ -463,6 +463,13 @@ h2 em{font-weight:435;letter-spacing:-.075em}
     padding-bottom:max(env(safe-area-inset-bottom),calc(100lvh - 100dvh));
   }
   .landing-art,.glass-outline{transform:scale(1.06)}
+  /* Match Safari's pink status area, then fade into the photograph below the cutout. */
+  .landing::after{
+    --safe-top:env(safe-area-inset-top,0px);
+    content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
+    height:calc(var(--safe-top) + clamp(3rem,9svh,5rem));
+    background:linear-gradient(to bottom,var(--pink) var(--safe-top),transparent);
+  }
   .home-page .menu-section,.home-page .site-footer{
     border-left:env(safe-area-inset-left) solid transparent;
     border-right:env(safe-area-inset-right) solid transparent;
